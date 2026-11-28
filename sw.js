@@ -1,6 +1,6 @@
 /* Offline podpora pre Kartičky.
    Pri novej verzii stránky stačí zvýšiť číslo verzie nižšie. */
-const CACHE = "karticky-v3";
+const CACHE = "karticky-v4";
 const FILES = ["./", "index.html", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
 
 self.addEventListener("install", e => {

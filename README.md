@@ -24,6 +24,16 @@ Súbory:
 | `manifest.webmanifest` | údaje pre „Pridať na plochu“ |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | ikony |
 
+## Heslo a šifrovanie
+
+Otázky sú v `index.html` **zašifrované heslom** (AES-256-GCM, kľúč odvodený z hesla cez PBKDF2-SHA256 s 300 000 iteráciami). Bez hesla sa nedajú prečítať, ani keď si niekto otvorí zdrojový kód alebo repozitár na GitHube. Repozitár preto môže byť verejný.
+
+- Heslo sa zadáva raz. Pri zapnutom „Zapamätať na tomto zariadení“ si ho zariadenie pamätá a pýta ho znova až po kliknutí na „Zamknúť a zabudnúť heslo…“ na úvodnej obrazovke.
+- Veľké a malé písmená ani medzery na začiatku a konci nehrajú rolu.
+- Heslo nie je uložené v žiadnom súbore.
+- **Do repozitára nenahrávaj** `.txt` súbory s otázkami ani `data.json`, lebo tie sú nezašifrované.
+- Zmena hesla alebo otázok si vyžaduje nové zostavenie `index.html` (zašifrovanie s novým heslom).
+
 ## Zverejnenie na GitHub Pages
 
 1. Na GitHube vytvor nový repozitár, napr. `karticky`.
@@ -41,7 +51,7 @@ Pokrok si pamätá každá inštancia zvlášť. Safari a ikona na ploche majú 
 
 ## Ako aktualizovať stránku
 
-Nahraj nový `index.html` a v `sw.js` zvýš verziu, napr. `karticky-v3` → `karticky-v4`. Telefón si novú verziu stiahne na pozadí a zobrazí ju pri nasledujúcom spustení. Pokrok ostane zachovaný.
+Nahraj nový `index.html` a v `sw.js` zvýš verziu, napr. `karticky-v4` → `karticky-v5`. Telefón si novú verziu stiahne na pozadí a zobrazí ju pri nasledujúcom spustení. Pokrok ostane zachovaný.
 
 ## Hľadanie otázok
 
